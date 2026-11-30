@@ -54,8 +54,10 @@ button:focus-visible,label:focus-within{outline:3px solid var(--teal);outline-of
 footer{color:var(--mute);font-size:14px;padding:0 0 32px}
 [hidden]{display:none!important}
 </style>
+<link rel="stylesheet" href="rojo.css">
 </head>
 <body>
+<script src="barra.js"></script>
 <header class="wrap">
   <h1>📝 Examen con preguntas de otros años</h1>
   <p class="lead">Preguntas reales de tests de otros años, con cada respuesta comprobada en los 7 manuales oficiales de 2026. Cada examen saca 40 al azar de un banco de <span id="tot"></span>.</p>
@@ -322,7 +324,7 @@ const N=40, MIN=60, LET='ABCD';
 const B474=window.BANCO474||[];BANK.push(...B474);
 const OLD=BANK.filter(q=>q[0]!==M&&q[0]!==R26&&!B474.includes(q)), E26=BANK.filter(q=>q[0]===R26);
 document.getElementById('tot').textContent=BANK.length+' preguntas';
-document.getElementById('nAll').textContent=BANK.length;document.getElementById('nOld').textContent=OLD.length;document.getElementById('nE26').textContent=E26.length;document.getElementById('nB474').textContent=B474.length;
+document.getElementById('nAll').textContent=BANK.length;document.getElementById('nOld').textContent=OLD.length;document.getElementById('nE26').textContent=E26.length;document.getElementById('nB474').textContent=B474.length;if(location.hash==='#b474'){const r=document.querySelector('input[name=pool][value=b474]');if(r)r.checked=true;}
 let exam=[],t0=0,timer=null,finished=false;
 const $=id=>document.getElementById(id);
 function shuffle(a){a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}

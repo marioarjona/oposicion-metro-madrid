@@ -1,0 +1,31 @@
+/* Tema rojo común a todas las páginas */
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap");
+:root{color-scheme:light dark;
+--bg:light-dark(#f7f3eb,#16110f);--surface:light-dark(#fffdf8,#211a17);--surface-2:light-dark(#efe8dc,#2b221e);
+--text:light-dark(#18202b,#f1ebe4);--muted:light-dark(#66707a,#b3a89d);--border:light-dark(#ded5c8,#3a302a);
+--accent:light-dark(#c8172c,#ff5a6a);--accent-2:light-dark(#123a63,#8db8e8);--accent-soft:light-dark(#f8e3e5,#3a1a1e);
+--ok:light-dark(#176b42,#5fd08a);--ok-soft:light-dark(#e5f2e9,#12301d);--err:light-dark(#b4232d,#ff7a6b);--err-soft:light-dark(#f9e7e8,#3a1513);
+--radius:14px;--shadow:0 1px 2px rgba(48,38,25,.07),0 8px 24px rgba(48,38,25,.06);
+/* nombres que usan las páginas anteriores */
+--ink:var(--text);--mute:var(--muted);--line:var(--border);--card:var(--surface);--teal:var(--accent);--coral:var(--accent);
+--sel:var(--accent-soft);--mist:var(--accent-soft);--bad:var(--err);--deep:light-dark(#c8172c,#5a0f18);--hi:light-dark(#f8e3e5,#4a2026)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+body{background:var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--accent)}
+.barra{position:relative;z-index:6;background:var(--surface);border-bottom:1px solid var(--border)}
+.barra .in{max-width:1000px;margin:0 auto;padding:8px max(4vw,16px);display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.marca{display:flex;align-items:center;gap:10px;font-weight:800;color:var(--text);text-decoration:none;font-size:17px;min-height:44px}
+.marca i{width:32px;height:32px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;font-style:normal;font-weight:800;font-size:15px}
+.barra nav{display:flex;gap:4px;overflow-x:auto;margin-left:auto}
+.barra nav a{flex:none;color:var(--text);text-decoration:none;font-weight:600;font-size:15px;padding:10px 12px;border-radius:999px;min-height:44px;display:flex;align-items:center}
+.barra nav a:hover,.barra nav a:focus-visible{background:var(--accent-soft);outline:none}
+.barra nav a[aria-current=page]{background:var(--accent);color:#fff}
+.cab{padding:26px 0 8px}
+.eyebrow{margin:0 0 4px;font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.cab h1{margin:0 0 6px;font-size:clamp(26px,4.4vw,36px);line-height:1.1;font-weight:800}
+.lead{color:var(--muted);margin:0 0 14px;max-width:70ch}
+.muted{color:var(--muted)}
+.btn,button.big{display:inline-flex;align-items:center;gap:8px;font:700 16px Inter,system-ui,sans-serif;min-height:48px;padding:0 22px;border-radius:12px;border:0;background:var(--accent);color:#fff;cursor:pointer;text-decoration:none}
+.btn:focus-visible,button.big:focus-visible{outline:3px solid var(--accent-2);outline-offset:2px}
+@media(max-width:600px){.barra nav{width:100%;margin-left:0}}
+h1,h2,h3{font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif}

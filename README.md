@@ -2,9 +2,11 @@
 
 Material de estudio personal para la prueba objetiva de aptitud.
 
+**Portada con todo:** https://marioarjona.github.io/oposicion-metro-madrid/ (tema rojo, ruta del día y acceso a cada sección).
+
 ## 📘 Guía de estudio 80/20
 
-[`index.html`](index.html) resume lo que más puede caer de los 7 manuales oficiales. Incluye:
+[`guia.html`](guia.html) resume lo que más puede caer de los 7 manuales oficiales. Incluye:
 
 - una cuenta atrás hasta el examen,
 - el peso estimado de cada manual,
@@ -12,9 +14,9 @@ Material de estudio personal para la prueba objetiva de aptitud.
 - botones para marcar cada vez que relees una parte,
 - una tabla de cifras para repasar.
 
-**Léela online:** https://marioarjona.github.io/oposicion-metro-madrid/ (también desde el móvil).
+**Léela online:** https://marioarjona.github.io/oposicion-metro-madrid/guia.html (también desde el móvil).
 
-Para leerla sin conexión, descarga `index.html` (botón **Download raw file**) y ábrelo con el navegador.
+Para leerla sin conexión, descarga `guia.html` (botón **Download raw file**) y ábrelo con el navegador.
 
 ## 📝 Examen con preguntas de otros años
 
@@ -23,6 +25,11 @@ Para leerla sin conexión, descarga `index.html` (botón **Download raw file**) 
 Las preguntas salen del examen tipo de 2023, de una pregunta real de 2023, de tests de Daypo (incluido uno de la convocatoria de 2019) del autotest oficial de PRL y de 43 preguntas nuevas sobre los temas que cayeron en el examen del 28/11/2026 (redactadas de nuevo, no copiadas del cuadernillo), y cada respuesta está comprobada con los manuales de 2026.
 
 Puedes elegir de dónde salen las preguntas: todas mezcladas, solo exámenes y tests de otros años, solo los temas del examen del 28/11/2026 o **práctica con el test del temario (banco de 474)**. Las 474 vienen del banco [oposicion-metro](https://github.com/sh3rencr/oposicion-metro) de otro opositor y van citadas en cada pregunta.
+
+## 🧠 Psicotécnicos
+
+- **Razonamiento verbal:** 20 frases con huecos en 10 minutos, de un banco de 40 ejercicios nuevos del mismo tipo que los del 28/11/2026: https://marioarjona.github.io/oposicion-metro-madrid/verbal.html
+- **Razonamiento espacial:** cubos desplegables generados al momento, 20 en 20 minutos. Cada cubo se comprueba con una simulación del plegado: https://marioarjona.github.io/oposicion-metro-madrid/espacial.html
 
 ## 🃏 Cartas de las series de trenes
 

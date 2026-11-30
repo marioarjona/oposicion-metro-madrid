@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Razonamiento espacial · Práctica</title>
+<link rel="stylesheet" href="rojo.css">
+<style>
+.wrap{max-width:900px;margin:0 auto;padding:0 max(4vw,16px)}
+.rules{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:14px 18px;margin:0 0 16px}
+.rules ul{margin:6px 0 0;padding-left:1.2em}
+.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--border);padding:10px 0}
+.top .wrap{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.clock{font:800 26px/1 ui-monospace,Consolas,monospace;font-variant-numeric:tabular-nums}
+.clock.low{color:var(--err)}
+.q{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:14px 16px;margin:14px 0;box-shadow:var(--shadow)}
+.q h3{margin:0 0 8px;font-size:17px}
+.row{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,2fr);gap:14px;align-items:center}
+.net svg{width:100%;height:auto;max-height:230px}
+.opts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.opt{position:relative;border:2px solid var(--border);border-radius:12px;padding:6px 4px 4px;text-align:center;cursor:pointer;background:var(--surface);min-height:44px}
+.opt input{position:absolute;opacity:0}
+.opt svg{width:100%;height:auto;max-height:110px}
+.opt b{display:block;font-size:15px}
+.opt.sel{border-color:var(--accent);background:var(--accent-soft)}
+.opt.ok{border-color:var(--ok);background:var(--ok-soft)}
+.opt.bad{border-color:var(--err);background:var(--err-soft)}
+.opt:focus-within{outline:3px solid var(--accent);outline-offset:2px}
+.why{margin-top:8px;font-size:15px;color:var(--muted)}
+.res{background:var(--surface);border:2px solid var(--accent);border-radius:var(--radius);padding:16px 18px;margin:16px 0}
+.res b{font-size:28px}
+@media(max-width:620px){.row{grid-template-columns:1fr}.opts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<div id="barra"></div>
+<div class="wrap">
+<header class="cab">
+  <p class="eyebrow">Psicotécnicos</p>
+  <h1>Razonamiento espacial · Cubos</h1>
+  <p class="lead">Como en la prueba del 28/11/2026: un modelo desplegado y cuatro cubos. Elige el único que se puede formar al doblar el modelo. Los cubos se generan nuevos cada vez.</p>
+  <div class="rules"><b>Igual que en el examen real:</b>
+    <ul><li><b>20 preguntas en 20 minutos</b>.</li><li>Los fallos <b>no restan</b>: contesta todas.</li>
+    <li>Dos trucos: <b>dos caras opuestas nunca se ven a la vez</b>, y el <b>orden de las caras alrededor de una esquina</b> no puede ir al revés (sería la imagen en un espejo).</li></ul></div>
+  <p><button class="btn" id="start" type="button">▶ Empezar</button></p>
+</header>
+</div>
+<div class="top" id="top" hidden><div class="wrap"><span class="clock" id="clock">20:00</span><span class="muted" id="stat"></span><button class="btn" id="finish" type="button">Corregir</button></div></div>
+<div class="wrap"><main id="main"></main></div>
+<script src="barra.js"></script>
+<script>
+{
+const N=20,MIN=20,L='ABCD',$=id=>document.getElementById(id);
+/* Caras: U arriba, D abajo, F frente, B detrás, L izquierda, R derecha */
+const V={U:[0,0,1],D:[0,0,-1],F:[0,-1,0],B:[0,1,0],L:[-1,0,0],R:[1,0,0]};
+const OPP={U:'D',D:'U',F:'B',B:'F',L:'R',R:'L'};
+const det=(a,b,c)=>a[0]*(b[1]*c[2]-b[2]*c[1])-a[1]*(b[0]*c[2]-b[2]*c[0])+a[2]*(b[0]*c[1]-b[1]*c[0]);
+const dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
+/* Una vista (arriba, izquierda, derecha) es posible si las tres caras se tocan y siguen el giro de (U,F,R) */
+const valid=(t,l,r)=>dot(V[t],V[l])===0&&dot(V[t],V[r])===0&&dot(V[l],V[r])===0&&det(V[t],V[l],V[r])===1;
+/* Desplegables válidos: [columna, fila, cara] */
+const NETS=[
+ [[1,0,'U'],[0,1,'L'],[1,1,'F'],[2,1,'R'],[3,1,'B'],[1,2,'D']],
+ [[1,0,'U'],[0,1,'L'],[1,1,'F'],[2,1,'R'],[1,2,'D'],[1,3,'B']],
+ [[1,0,'B'],[1,1,'U'],[0,2,'L'],[1,2,'F'],[2,2,'R'],[1,3,'D']],
+ [[0,0,'U'],[0,1,'F'],[1,1,'R'],[2,1,'B'],[3,1,'L'],[3,2,'D']]
+];
+/* Símbolos simétricos (no dependen del giro de la cara) */
+const SYM=[
+ s=>`<circle cx="50" cy="50" r="26" fill="${s}"/>`,
+ s=>`<circle cx="50" cy="50" r="24" fill="none" stroke="${s}" stroke-width="9"/>`,
+ s=>`<path d="M42 18h16v24h24v16H58v24H42V58H18V42h24z" fill="${s}"/>`,
+ s=>`<path d="M27 17l23 23 23-23 10 10-23 23 23 23-10 10-23-23-23 23-10-10 23-23-23-23z" fill="${s}"/>`,
+ s=>`<g fill="${s}"><circle cx="28" cy="28" r="10"/><circle cx="72" cy="28" r="10"/><circle cx="28" cy="72" r="10"/><circle cx="72" cy="72" r="10"/></g>`,
+ s=>`<rect x="30" y="30" width="40" height="40" fill="${s}"/>`,
+ s=>`<path d="M50 18L82 50 50 82 18 50z" fill="${s}"/>`,
+ s=>`<g fill="none" stroke="${s}" stroke-width="7"><circle cx="50" cy="50" r="30"/><circle cx="50" cy="50" r="13"/></g>`
+];
+const INK='var(--text)';
+const sh=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const FACES=['U','D','F','B','L','R'];
+const allViews=()=>{const v=[];for(const t of FACES)for(const l of FACES)for(const r of FACES)if(valid(t,l,r))v.push([t,l,r]);return v};
+const VALID=allViews();
+function make(){
+  const net=pick(NETS),syms=sh(SYM.map((_,i)=>i)).slice(0,6),face={};
+  FACES.forEach((f,i)=>face[f]=syms[i]);
+  const good=pick(VALID);
+  const wrong=new Map();const key=v=>v.map(f=>face[f]).join(',');
+  const okKeys=new Set(VALID.map(key));
+  let guard=0;
+  while(wrong.size<3&&guard++<200){
+    let v;const kind=Math.random();
+    if(kind<0.5){const b=pick(VALID);v=[b[0],b[2],b[1]];}           /* espejo */
+    else{const a=pick(FACES),c=pick(FACES.filter(x=>x!==a&&x!==OPP[a]));v=sh([a,OPP[a],c]);} /* caras opuestas juntas */
+    const k=key(v);if(!okKeys.has(k)&&!wrong.has(k))wrong.set(k,v);
+  }
+  const opts=sh([good,...wrong.values()]);
+  return{net,face,opts,c:opts.indexOf(good),a:null};
+}
+const why=(v)=>{const [t,l,r]=v;if(t===OPP[l]||t===OPP[r]||l===OPP[r])return 'aparecen juntas dos caras que en el modelo son opuestas';return 'las caras están en orden inverso alrededor de la esquina (es la imagen en un espejo)'};
+function netSVG(q){const s=40,cols=Math.max(...q.net.map(c=>c[0]))+1,rows=Math.max(...q.net.map(c=>c[1]))+1;
+  return `<svg viewBox="-2 -2 ${cols*s+4} ${rows*s+4}" role="img" aria-label="Modelo desplegado">`+q.net.map(([x,y,f])=>`<g transform="translate(${x*s} ${y*s})"><rect width="${s}" height="${s}" fill="var(--surface)" stroke="var(--text)" stroke-width="1.5"/><g transform="scale(${s/100})">${SYM[q.face[f]](INK)}</g></g>`).join('')+`</svg>`}
+function cubeSVG(q,v){const [t,l,r]=v;const S=40,h=S/2,ox=50,oy=10;
+  const top=`matrix(${S/100} ${h/100} ${-S/100} ${h/100} ${ox} ${oy})`;
+  const left=`matrix(${S/100} ${h/100} 0 ${S/100} ${ox-S} ${oy+h})`;
+  const right=`matrix(${S/100} ${-h/100} 0 ${S/100} ${ox} ${oy+S})`;
+  const face=(m,f,shade)=>`<g transform="${m}"><rect width="100" height="100" fill="${shade}" stroke="var(--text)" stroke-width="3"/>${SYM[q.face[f]](INK)}</g>`;
+  return `<svg viewBox="0 0 100 100" role="img" aria-label="Cubo">${face(top,t,'var(--surface)')}${face(left,l,'var(--surface-2)')}${face(right,r,'var(--surface-2)')}</svg>`}
+let ex=[],t0=0,tm=null,done=false;
+function start(){ex=Array.from({length:N},make);done=false;t0=Date.now();$('top').hidden=false;$('finish').hidden=false;render();clearInterval(tm);tm=setInterval(tick,500);tick();window.scrollTo(0,0)}
+function tick(){const left=Math.max(0,MIN*60000-(Date.now()-t0)),m=Math.floor(left/60000),s=Math.floor(left%60000/1000);
+  $('clock').textContent=m+':'+String(s).padStart(2,'0');$('clock').classList.toggle('low',left<60000);
+  $('stat').textContent=ex.filter(x=>x.a!==null).length+'/'+N+' contestadas';if(!left)finish()}
+function render(){
+  const ok=ex.filter(x=>x.a===x.c).length;
+  $('main').innerHTML=(done?`<div class="res"><b>${ok} / ${N}</b><br>Los fallos no restan. Tiempo: ${Math.round((Date.now()-t0)/1000)} s.</div>`:'')+
+  ex.map((q,i)=>`<section class="q"><h3>${i+1}. ¿Qué cubo se forma con este modelo?</h3><div class="row"><div class="net">${netSVG(q)}</div><div class="opts">`+
+   q.opts.map((v,k)=>{let c=q.a===k?' sel':'';if(done){if(k===q.c)c=' ok';else if(q.a===k)c=' bad'}
+    return `<label class="opt${c}"><input type="radio" name="q${i}" value="${k}" ${q.a===k?'checked':''} ${done?'disabled':''}>${cubeSVG(q,v)}<b>${L[k]}</b></label>`}).join('')+
+   `</div></div>${done&&q.a!==null&&q.a!==q.c?`<p class="why">La ${L[q.a]} no puede ser: ${why(q.opts[q.a])}. La correcta es la ${L[q.c]}.</p>`:''}</section>`).join('');
+}
+function finish(){if(done)return;done=true;clearInterval(tm);$('finish').hidden=true;render();window.scrollTo(0,0)}
+$('main').addEventListener('change',e=>{ex[+e.target.name.slice(1)].a=+e.target.value;render();tick()});
+$('start').addEventListener('click',start);$('finish').addEventListener('click',finish);
+window.__cubos={valid,NETS,VALID};
+}
+</script>
+</body>
+</html>

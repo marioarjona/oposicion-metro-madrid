@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Razonamiento verbal · Práctica</title>
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f4f7f8,#0f1a1c);--ink:light-dark(#14191c,#e7efef);--mute:light-dark(#55636a,#9fb2b5);
+--card:light-dark(#ffffff,#172629);--line:light-dark(#d5e3e4,#2a3f42);--teal:light-dark(#0d6e78,#3fb6c2);
+--ok:light-dark(#1d7a3a,#5fd08a);--bad:light-dark(#c0392b,#ff7a6b);--sel:light-dark(#e3f2f3,#1f3a3e)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+.wrap{max-width:860px;margin:0 auto;padding:0 max(4vw,16px)}
+header{padding:24px 0 8px}
+h1{margin:0 0 6px;font-size:clamp(24px,4vw,32px);line-height:1.15}
+.lead{color:var(--mute);margin:0 0 14px}
+.rules{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin:0 0 16px}
+.rules ul{margin:6px 0 0;padding-left:1.2em}.rules li{margin:.2em 0}
+.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 0}
+.top .wrap{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.clock{font:800 26px/1 ui-monospace,Consolas,monospace;font-variant-numeric:tabular-nums}
+.clock.low{color:var(--bad)}
+.stat{color:var(--mute);font-size:15px}
+button.big{font:700 16px system-ui,sans-serif;min-height:46px;padding:0 20px;border-radius:999px;border:0;background:var(--teal);color:#fff;cursor:pointer}
+button.big:focus-visible,.opt:focus-within{outline:3px solid var(--teal);outline-offset:2px}
+.q{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:12px 0}
+.q h3{margin:0 0 10px;font-size:17px;font-weight:600;line-height:1.45}
+.num{display:inline-block;min-width:30px;color:var(--teal);font-weight:800}
+.opt{display:flex;gap:10px;align-items:flex-start;padding:9px 10px;border-radius:10px;border:1.5px solid var(--line);margin:6px 0;cursor:pointer;min-height:44px}
+.opt input{margin-top:4px;width:18px;height:18px;flex:none}
+.opt.sel{background:var(--sel);border-color:var(--teal)}
+.opt.ok{border-color:var(--ok);background:light-dark(#e6f5eb,#12301d)}
+.opt.bad{border-color:var(--bad);background:light-dark(#fdeceb,#3a1513)}
+.res{background:var(--card);border:2px solid var(--teal);border-radius:14px;padding:16px 18px;margin:16px 0}
+.res b{font-size:28px}
+a{color:var(--teal)}
+footer{color:var(--mute);font-size:14px;padding:20px 0 40px}
+[hidden]{display:none!important}
+</style>
+<link rel="stylesheet" href="rojo.css">
+</head>
+<body>
+<script src="barra.js"></script>
+<div class="wrap">
+<header>
+  <h1>Razonamiento verbal · Práctica</h1>
+  <p class="lead">Frases con huecos, como en la prueba del 28/11/2026. Ejercicios nuevos, no copiados del cuadernillo.</p>
+  <div class="rules">
+    <b>Igual que en el examen real:</b>
+    <ul>
+      <li>20 preguntas al azar de un banco de <span id="tot"></span>, con 4 opciones cada una.</li>
+      <li><b>10 minutos</b> (unos 30 segundos por pregunta).</li>
+      <li>Los fallos <b>no restan</b>: contesta todas.</li>
+      <li>Cuidado con la <b>ortografía</b>, el <b>género</b>, el <b>número</b> y los <b>tiempos verbales</b>: una opción con una falta es incorrecta.</li>
+    </ul>
+  </div>
+  <p><button class="big" id="start" type="button">▶ Empezar</button> · <a href="examen.html">Examen de conocimientos</a> · <a href="espacial.html">Razonamiento espacial</a></p>
+</header>
+</div>
+<div class="top" id="top" hidden><div class="wrap"><span class="clock" id="clock">10:00</span><span class="stat" id="stat"></span><button class="big" id="finish" type="button">Corregir</button></div></div>
+<div class="wrap"><main id="main"></main><footer>Ejercicios redactados para practicar el formato. Si ves algún error, avisa.</footer></div>
+<script>
+{
+const B=[
+['El tren _____ con retraso porque hubo una _____ en la vía.',['llegó / incidencia','llego / incidencia','llegó / incidensia','voló / cuchara']],
+['Antes de _____ las puertas, el conductor comprueba que no queda ningún _____ en el andén.',['cerrar / viajero','serrar / viajero','cerrar / viajera','abrir / tejado']],
+['La _____ de la reunión se ha _____ hasta el próximo lunes.',['fecha / aplazado','fecha / aplazada','fecha / aplasado','luna / comido']],
+['Mis _____ siempre llegan _____ a las citas importantes.',['amigos / puntuales','amigos / puntual','amigas / puntualez','sillas / dormidas']],
+['Para _____ el billete, acércate a la _____ automática.',['validar / máquina','validar / maquina','balidar / máquina','comer / nube']],
+['El _____ de la biblioteca nos pidió que habláramos en voz _____.',['encargado / baja','encargado / bajo','encargada / baja','perro / alta']],
+['Aunque _____ mucho, el equipo no consiguió _____ el partido.',['entrenaron / ganar','entrenaron / ganár','entrenaron / ganado','cantaron / tejer']],
+['La _____ del edificio estaba _____ por la lluvia de la noche anterior.',['fachada / mojada','fachada / mojado','fachada / mogada','cuchara / dormida']],
+['Hay que _____ las instrucciones antes de _____ la máquina.',['leer / utilizar','leer / utilisar','leér / utilizar','comer / volar']],
+['El médico le _____ que descansara y _____ mucha agua.',['recomendó / bebiera','recomendó / bebía','recomendo / bebiera','pintó / saltara']],
+['Los _____ del concurso recibieron un _____ por su esfuerzo.',['ganadores / premio','ganadores / premios','ganadoras / premio','árboles / premio']],
+['Si _____ tiempo, iríamos al _____ este fin de semana.',['tuviéramos / cine','tendríamos / cine','tuvieramos / cine','tuviéramos / sopa']],
+['Ayer _____ un accidente en la carretera, pero no hubo _____.',['hubo / heridos','hubieron / heridos','hubo / eridos','tuvo / heridas']],
+['La niña _____ las flores con mucho _____.',['regó / cuidado','regó / cuidada','rego / cuidado','comió / ruido']],
+['Es _____ que todos los trabajadores _____ el casco en la obra.',['obligatorio / lleven','obligatorio / llevan','obligatoria / lleven','divertido / coman']],
+['Me _____ que el informe esté terminado _____ del viernes.',['han pedido / antes','han pedido / ante','an pedido / antes','han comido / encima']],
+['El _____ de la película fue tan _____ que nadie lo esperaba.',['final / sorprendente','final / sorprendenta','finál / sorprendente','principio / redondo']],
+['Cuando _____ a casa, _____ la cena preparada.',['llegué / encontré','llegue / encontré','llegué / encontre','salté / bebí']],
+['Las _____ de este año han sido más _____ de lo habitual.',['lluvias / abundantes','lluvias / abundante','yuvias / abundantes','nubes / cuadradas']],
+['Te _____ que revises el correo, porque _____ un mensaje importante.',['aconsejo / tienes','aconsejo / tiénes','aconsejó / tenías','vendo / cocinas']],
+['El _____ estaba tan lleno que tuvimos que esperar al _____ tren.',['vagón / siguiente','vagon / siguiente','vagón / siguienta','vaso / anterior']],
+['Nadie _____ explicar por qué se fue la _____ en todo el barrio.',['supo / luz','supo / lus','sabía / luces','cantó / luz']],
+['Debes _____ la tarjeta al lector y esperar a que _____ la luz verde.',['acercar / aparezca','acercar / aparece','hacercar / aparezca','lanzar / duerma']],
+['El equipo de _____ trabajó toda la noche para _____ la avería.',['mantenimiento / reparar','mantenimiento / reparár','mantenimento / reparar','cocina / romper']],
+['A pesar del _____, los excursionistas _____ llegar a la cima.',['cansancio / lograron','cansancio / logró','cansansio / lograron','sueño / volaron']],
+['Esta _____ es muy _____ para guardar los documentos.',['carpeta / útil','carpeta / útiles','carpeta / util','montaña / útil']],
+['El _____ anunció por megafonía que el servicio quedaba _____.',['jefe / interrumpido','jefe / interrumpida','gefe / interrumpido','perro / pintado']],
+['Ojalá _____ buen tiempo durante las _____.',['haga / vacaciones','hace / vacaciones','haga / bacaciones','haga / tenedores']],
+['Los _____ deben ceder el paso a quienes _____ del tren.',['viajeros / salen','viajeros / sale','biajeros / salen','árboles / salen']],
+['Se me _____ las llaves y no pude _____ la puerta.',['olvidaron / abrir','olvidó / abrir','olvidaron / habrir','rompieron / comer']],
+['La _____ entre las dos estaciones es de apenas _____ metros.',['distancia / quinientos','distancia / quinientas','distansia / quinientos','tortilla / quinientos']],
+['El profesor _____ los exámenes y nos _____ las notas al día siguiente.',['corrigió / dio','corrigió / dió','corrijió / dio','pintó / comió']],
+['Cuanto más _____, más _____ te resultará el examen.',['estudies / fácil','estudies / fáciles','estudies / facil','duermas / redondo']],
+['El _____ olvidado en el andén se entregó en _____ objetos perdidos.',['paraguas / la oficina de','paraguas / el oficina de','paraguaz / la oficina de','elefante / la oficina de']],
+['Me _____ mucho que vinieras a la _____ de cumpleaños.',['alegró / fiesta','alegró / fiestas','alegró / fiezta','comió / fiesta']],
+['Hacía tanto _____ que tuvimos que _____ la calefacción.',['frío / encender','frío / encendér','frio / encender','calor / encender']],
+['Ninguna de las _____ estaba _____ cuando llegamos.',['tiendas / abierta','tiendas / abiertas','tiendas / avierta','nubes / abierta']],
+['El _____ entre trenes depende de la _____ de viajeros.',['intervalo / demanda','intervalo / demandas','interbalo / demanda','sabor / demanda']],
+['Por favor, _____ silencio mientras _____ el concierto.',['guarden / dure','guardan / dure','guarden / dúre','coman / dure']],
+['Tras la _____, el tren pudo _____ su marcha con normalidad.',['avería / reanudar','avería / reanudár','averia / reanudar','fiesta / pintar']]
+];
+const N=20,MIN=10,L='ABCD',$=id=>document.getElementById(id);
+const sh=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const esc=s=>s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+$('tot').textContent=B.length;
+let ex=[],t0=0,tm=null,done=false;
+function start(){
+  ex=sh(B).slice(0,N).map(([q,o])=>{const ord=sh([0,1,2,3]);return{q,o:ord.map(i=>o[i]),c:ord.indexOf(0),a:null}});
+  done=false;t0=Date.now();$('top').hidden=false;$('finish').hidden=false;render();clearInterval(tm);tm=setInterval(tick,500);tick();window.scrollTo(0,0);
+}
+function tick(){const left=Math.max(0,MIN*60000-(Date.now()-t0)),m=Math.floor(left/60000),s=Math.floor(left%60000/1000);
+  $('clock').textContent=m+':'+String(s).padStart(2,'0');$('clock').classList.toggle('low',left<60000);
+  $('stat').textContent=ex.filter(x=>x.a!==null).length+'/'+N+' contestadas';if(!left)finish();}
+function render(){
+  $('main').innerHTML=(done?res():'')+ex.map((x,i)=>`<section class="q"><h3><span class="num">${i+1}.</span> ${esc(x.q)}</h3>`+
+    x.o.map((t,k)=>{let c=x.a===k?' sel':'';if(done){if(k===x.c)c=' ok';else if(x.a===k)c=' bad'}
+      return `<label class="opt${c}"><input type="radio" name="q${i}" value="${k}" ${x.a===k?'checked':''} ${done?'disabled':''}><span><b>${L[k]}.</b> ${esc(t)}</span></label>`}).join('')+`</section>`).join('');
+}
+function res(){const ok=ex.filter(x=>x.a===x.c).length;return `<div class="res"><b>${ok} / ${N}</b><br>${ok>=16?'¡Muy bien!':ok>=12?'Bien, sigue practicando.':'Repasa: fíjate en la ortografía y la concordancia.'} Los fallos no restan. Tiempo: ${Math.round((Date.now()-t0)/1000)} s.</div>`}
+function finish(){if(done)return;done=true;clearInterval(tm);$('finish').hidden=true;render();window.scrollTo(0,0)}
+$('main').addEventListener('change',e=>{const i=+e.target.name.slice(1);ex[i].a=+e.target.value;render();tick()});
+$('start').addEventListener('click',start);$('finish').addEventListener('click',finish);
+}
+</script>
+</body>
+</html>
