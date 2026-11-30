@@ -58,17 +58,21 @@
 const MIN=20,PARTS=[4,4,3,3,3,3],L='ABCD',$=id=>document.getElementById(id);
 const G='#b5b5b5',K='#1a1a1a';
 /* Dibujos de cara en un cuadrado de 100×100. sim:true si se ve igual al girarlo */
-const SY=[
- {d:`<path d="M0 0H100V100z" fill="${G}"/>`},
- {d:`<rect x="14" y="40" width="32" height="32" fill="${G}"/>`},
- {d:`<path d="M100 0V100L18 50z" fill="${G}"/>`},
- {d:`<path d="M0 100V52L48 100z" fill="${G}"/>`},
- {d:`<path d="M0 0H100L64 100z" fill="${G}"/>`},
- {d:`<rect x="0" y="0" width="46" height="46" fill="${G}"/>`},
- {d:`<path d="M58 0H100V100H86z" fill="${G}"/>`},
- {d:`<path d="M0 0H100V30H34V100H0z" fill="${G}"/>`},
- {d:`<rect width="100" height="100" fill="${G}"/>`,sim:true},
- {d:``,sim:true}
+const SY=[{d:`<path d="M0 0H100V100z" fill="${G}"/>`},
+ {d:`<path d="M0 100L50 0L100 100z" fill="${G}"/>`},
+ {d:`<path d="M100 0V100L0 50z" fill="${G}"/>`},
+ {d:`<path d="M100 0V100L50 50z" fill="${G}"/>`},
+ {d:`<path d="M0 0H100L88 100z" fill="${G}"/>`},
+ {d:`<path d="M0 0H100L0 100z" fill="${G}"/>`},
+ {d:`<rect x="0" y="50" width="100" height="50" fill="${G}"/>`},
+ {d:`<rect x="0" y="0" width="42" height="100" fill="${G}"/>`},
+ {d:`<rect x="36" y="0" width="28" height="100" fill="${G}"/>`,sim:2},
+ {d:`<rect x="58" y="0" width="22" height="62" fill="${G}"/>`},
+ {d:`<rect x="10" y="52" width="36" height="38" fill="${G}"/>`},
+ {d:`<path d="M0 0H100V100H0z M58 0H100V40H58z" fill-rule="evenodd" fill="${G}"/>`},
+ {d:`<path d="M0 0H100V100H0zM0 0L50 100L100 0z" fill-rule="evenodd" fill="${G}"/>`},
+ {d:`<rect width="100" height="100" fill="${G}"/>`,sim:4},
+ {d:``,sim:4}
 ];
 /* Los 11 desarrollos del cubo: [columna, fila] */
 const NETS=[
@@ -96,12 +100,13 @@ const mul=(A,B)=>[A[0]*B[0]+A[2]*B[1],A[1]*B[0]+A[3]*B[1],A[0]*B[2]+A[2]*B[3],A[
 function views(m){return ROT.map(Q=>SLOT.map(s=>{const i=m.fr.findIndex(f=>eq(mv(Q,f.n),s.n));const f=m.fr[i],r=mv(Q,f.r),d=mv(Q,neg(f.u));
   return{c:i,M:[dot(r,s.ex),dot(r,s.ey),dot(d,s.ex),dot(d,s.ey)],x:0}}))}
 const eff=(m,sl)=>mul(sl.M,mul(R90(sl.x),R90(m.k[sl.c])));
-const sig=(m,v)=>v.map(sl=>sl.c+':'+(SY[m.s[sl.c]].sim?'':eff(m,sl).join(','))).join('|');
+const can=(s,M)=>s===4?'':s===2?[M.join(','),M.map(x=>-x).join(',')].sort()[0]:M.join(',');
+const sig=(m,v)=>v.map(sl=>m.s[sl.c]+':'+can(SY[m.s[sl.c]].sim,eff(m,sl))).join('|');
 const sh=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const pick=a=>a[Math.floor(Math.random()*a.length)];
 function model(){
   const net=pick(NETS),fr=fold(net);
-  const asym=sh(SY.map((x,i)=>i).filter(i=>!SY[i].sim)),extra=Math.random()<.5?[8]:[8,9];
+  const asym=sh(SY.map((x,i)=>i).filter(i=>SY[i].sim!==4)),W=SY.length,extra=Math.random()<.6?[W-2]:Math.random()<.5?[W-2,W-1]:[];
   const s=sh([...asym.slice(0,6-extra.length),...extra]),k=s.map(()=>Math.floor(Math.random()*4));
   const m={net,fr,s,k};m.V=views(m);m.ok=new Set(m.V.map(v=>sig(m,v)));m.opp=fr.map(f=>fr.findIndex(g=>eq(g.n,neg(f.n))));return m}
 function question(m){
