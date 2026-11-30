@@ -18,9 +18,11 @@ Para leerla sin conexión, descarga `index.html` (botón **Download raw file**) 
 
 ## 📝 Examen con preguntas de otros años
 
-40 preguntas al azar de un banco de 213, 60 minutos y +1 / −0,33, como el examen real: https://marioarjona.github.io/oposicion-metro-madrid/examen.html
+40 preguntas al azar de un banco de 687, 60 minutos y +1 / −0,33, como el examen real: https://marioarjona.github.io/oposicion-metro-madrid/examen.html
 
 Las preguntas salen del examen tipo de 2023, de una pregunta real de 2023, de tests de Daypo (incluido uno de la convocatoria de 2019) del autotest oficial de PRL y de 43 preguntas nuevas sobre los temas que cayeron en el examen del 28/11/2026 (redactadas de nuevo, no copiadas del cuadernillo), y cada respuesta está comprobada con los manuales de 2026.
+
+Puedes elegir de dónde salen las preguntas: todas mezcladas, solo exámenes y tests de otros años, solo los temas del examen del 28/11/2026 o **práctica con el test del temario (banco de 474)**. Las 474 vienen del banco [oposicion-metro](https://github.com/sh3rencr/oposicion-metro) de otro opositor y van citadas en cada pregunta.
 
 ## 🃏 Cartas de las series de trenes
 
